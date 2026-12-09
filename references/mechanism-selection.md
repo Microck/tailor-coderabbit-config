@@ -13,6 +13,19 @@ Read this before drafting or tuning CodeRabbit configuration. Fetch the current 
 
 Use examples to discover candidates only. Validate every copied key against the live schema and every copied policy against the target repository.
 
+## Repository settings export
+
+For GitHub Cloud, CodeRabbit CLI 0.9.8 or later can read the stored repository baseline when an existing authorized credential has the required repository and organization settings access. Use [the documented effective-config command](https://docs.coderabbit.ai/api/cli#export-effective-configuration):
+
+```bash
+coderabbit api repositories list --full-name owner/repo
+coderabbit api repositories effective-config <repository-id>
+```
+
+Use the provider repository ID returned by the first command. Check the resolved settings and their layers. An unavailable result is not an empty configuration. Do not create credentials, change the plan, or start a review solely to obtain this baseline. Keep exported settings out of version control. The export does not identify the settings used for a past review or resolve uncommitted changes; use the PR review information and selected revision for that.
+
+The separate [saved-instructions export](https://docs.coderabbit.ai/api/cli#export-saved-instructions) requires an Enterprise user API key and accepts up to 20 explicit repository-relative paths. Check the status, reasons, and snapshot time. Partial or unavailable output cannot prove guidance was absent, and the snapshot is not attached to a commit.
+
 ## Configuration formats
 
 Inspect both YAML suffixes and `.coderabbit.config.ts` before choosing a format. Committed YAML wins over TypeScript; CLI discovery also checks undotted YAML names. Preserve the effective source and its conditions. Do not delete a file or migrate formats just to activate another one without authorization.
