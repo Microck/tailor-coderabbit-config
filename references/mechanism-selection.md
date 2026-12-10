@@ -36,6 +36,14 @@ TypeScript supports context-driven configuration and shared fragments. Keep eval
 
 For hosted GitHub Cloud reviews in CodeRabbit Cloud, the repository file selects its own version: omit `version` or use numeric `2` for V2; use numeric `3` to opt into V3. This does not enroll the organization’s web settings editor or alter its saved settings. Central configuration files, other Git hosting platforms, and self-hosted CodeRabbit continue to use V2. Do not opt into V3 during routine tuning. An authorized migration must map moved keys and check replacement gates for any built-in title, description, or issue-assessment check that V3 disables. See the [official migration guide](https://docs.coderabbit.ai/configuration/guides/migrate-to-v3).
 
+## Pin local calibration inputs
+
+For a versioned local comparison, record the CLI version, exact base and tested commit, and configuration source separately. With CLI 0.9.9 or later, the base can be an unpushed local commit; use `coderabbit review --base-commit <sha>` when there is no suitable branch. This is a local selector, not a way to change hosted review scope. `--base <branch>` also writes the repository's `coderabbit.baseBranch` preference; do not use it as an incidental probe on someone else's checkout.
+
+For `--committed`, automatically discovered settings come from the selected Git snapshot, but explicit `--config` files and the YAML `reviews.auto_review.base_branches` base-selection hint are read from disk. A dirty YAML edit can therefore affect the inferred base without being the config reviewed. Use a clean isolated checkout for exact-head comparisons, and do not change hosted `base_branches` just to select a local diff.
+
+See the [official CLI comparison rules](https://docs.coderabbit.ai/cli#comparison-base) and [CLI 0.9.9 release notes](https://docs.coderabbit.ai/changelog#cli-v0-9-9). Keep paid review settings unchanged and verify hosted PR results separately.
+
 ## Review harness versus configuration version
 
 The [December 7, 2026 review-harness release](https://docs.coderabbit.ai/changelog#v2-review-harness) is separate from the repository's V2 or V3 configuration format. Use the root configuration and the configuration reference to select the schema; do not infer it from the harness name. The new harness is usage-billed and existing seat-based reviews can remain on the existing harness. Keep plan, billing, and review-trigger settings unchanged during routine maintenance; do not use a paid review to validate a YAML or TypeScript change without separate authorization.
