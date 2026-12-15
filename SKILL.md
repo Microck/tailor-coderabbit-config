@@ -16,6 +16,8 @@ Build a calibration, not a preset. Start with the smallest configuration justifi
 
 For every branch, read [mechanism-selection.md](references/mechanism-selection.md) before drafting.
 
+**CodeRabbit Verify is separate from review configuration.** For an already authorized Verify environment, its setup and startup fields can invoke reviewed, repository-relative scripts (for example, `bash -e .coderabbit/verify/setup.sh` and `bash -e .coderabbit/verify/startup.sh`). These are environment settings, not V2/V3 configuration keys; committing the files does not publish an environment. Setup runs when a snapshot is built and must leave the checkout unchanged; startup runs for the code under test and can be changed by a PR. Treat that startup path and its dependencies as untrusted code, and do not give untrusted runs access to secrets. Do not enroll, publish, or start a Verify run as part of routine review-config maintenance. See the [official Verify setup guide](https://docs.coderabbit.ai/verify/setup#keep-setup-and-startup-scripts-in-your-repository).
+
 ## 1. Establish authority and ground truth
 
 1. Read the repository's applicable agent instructions and development contract.
